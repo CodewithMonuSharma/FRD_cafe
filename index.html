@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRD CAFE - Couple Cafe & Disco | Order Online</title>
+    <meta name="description" content="Best restaurant in Agra for Couple Cafe & Disco. Order online from FRD CAFE - Shastripuram, Agra.">
+    <meta name="theme-color" content="#0f0f12">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-bg: #0f0f12;
+            --dark-secondary: #1a1a1f;
+            --dark-tertiary: #2d2d35;
+            --neon-pink: #ff2a5f;
+            --neon-red: #ff1744;
+            --amber-gold: #ff9f1c;
+            --light-text: #f5f5f7;
+            --muted-text: #a0a0a6;
+            --border-color: #3a3a42;
+            --success-green: #10b981;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            overflow-x: hidden;
+        }
+
+        /* HEADER SECTION */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--dark-secondary) 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-title {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--neon-pink) 0%, var(--amber-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+        }
+
+        .header-tagline {
+            font-size: 13px;
+            color: var(--amber-gold);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .header-location {
+            font-size: 12px;
+            color: var(--muted-text);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .header-location::before {
+            content: "📍";
+            font-size: 14px;
+        }
+
+        .header-phone {
+            font-size: 12px;
+            color: var(--neon-pink);
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        /* CATEGORY FILTERS */
+        .category-section {
+            position: sticky;
+            top: 130px;
+            z-index: 30;
+            background: linear-gradient(to right, var(--dark-bg), var(--dark-secondary), var(--dark-bg));
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border-color);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
+
+        .category-filters {
+            display: flex;
+            gap: 10px;
+            min-width: min-content;
+            padding-right: 20px;
+        }
+
+        .category-chip {
+            padding: 8px 16px;
+            border: 2px solid var(--border-color);
+            background-color: transparent;
+            color: var(--muted-text);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .category-chip:hover {
+            border-color: var(--neon-pink);
+            color: var(--neon-pink);
+            transform: translateY(-2px);
+        }
+
+        .category-chip.active {
+            background: linear-gradient(135deg, var(--neon-pink) 0%, var(--neon-red) 100%);
+            border-color: var(--neon-pink);
+            color: white;
+            box-shadow: 0 0 20px rgba(255, 42, 95, 0.4);
+        }
+
+        /* MAIN CONTENT */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px 120px 20px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 18px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+        }
+
+        /* PRODUCT CARDS */
+        .product-card {
+            background: linear-gradient(135deg, var(--dark-secondary) 0%, var(--dark-tertiary) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--neon-pink);
+            box-shadow: 0 12px 30px rgba(255, 42, 95, 0.2);
+        }
+
+        .product-image-container {
+            width: 100%;
+            height: 140px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--dark-tertiary) 0%, var(--dark-secondary) 100%);
+            position: relative;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 12px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--light-text);
+            margin-bottom: 4px;
+            line-height: 1.2;
+        }
+
+        .product-description {
+            font-size: 11px;
+            color: var(--muted-text);
+            margin-bottom: 8px;
+            line-height: 1.3;
+            flex: 1;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .product-price {
+            font-size: 16px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--neon-pink) 0%, var(--amber-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .add-to-cart-btn {
+            padding: 6px 10px;
+            background: linear-gradient(135deg, var(--neon-pink) 0%, var(--neon-red) 100%);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .add-to-cart-btn:hover {
+            box-shadow: 0 0 15px rgba(255, 42, 95, 0.5);
+            transform: scale(1.05);
+        }
+
+        .add-to-cart-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* FLOATING ACTION PANEL */
+        .floating-actions {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .floating-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .cart-btn {
+            background: linear-gradient(135deg, var(--neon-pink) 0%, var(--neon-red) 100%);
+            animation: pulse 2s infinite;
+        }
+
+        .cart-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(255, 42, 95, 0.5);
+        }
+
+        .cart-btn:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(255, 42, 95, 0.7), 0 8px 25px rgba(0, 0, 0, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(255, 42, 95, 0), 0 8px 25px rgba(0, 0, 0, 0.4);
+            }
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: linear-gradient(135deg, var(--amber-gold) 0%, #ffb700 100%);
+            color: var(--dark-bg);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 800;
+            border: 2px solid var(--dark-bg);
+        }
+
+        .whatsapp-btn {
+            background: var(--success-green);
+            color: white;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(16, 185, 129, 0.4);
+        }
+
+        .whatsapp-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* CART MODAL/SHEET */
+        .cart-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 60;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .cart-modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-modal {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, var(--dark-secondary) 0%, var(--dark-bg) 100%);
+            border-top: 2px solid var(--border-color);
+            border-radius: 20px 20px 0 0;
+            z-index: 61;
+            max-height: 90vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .cart-modal.active {
+            transform: translateY(0);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            background: var(--dark-secondary);
+            z-index: 62;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .cart-header-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--light-text);
+        }
+
+        .cart-close-btn {
+            background: none;
+            border: none;
+            color: var(--muted-text);
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cart-close-btn:hover {
+            color: var(--neon-pink);
+            transform: rotate(90deg);
+        }
+
+        .cart-content {
+            padding: 20px;
+        }
+
+        .cart-empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--muted-text);
+        }
+
+        .cart-empty-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .cart-empty-text {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-color);
+            gap: 12px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--light-text);
+            margin-bottom: 4px;
+        }
+
+        .cart-item-price {
+            font-size: 12px;
+            color: var(--amber-gold);
+            font-weight: 600;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--dark-tertiary);
+            border-radius: 8px;
+            padding: 4px 8px;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: transparent;
+            color: var(--neon-pink);
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            transition: all 0.2s ease;
+            border-radius: 4px;
+        }
+
+        .qty-btn:hover {
+            background: var(--border-color);
+        }
+
+        .qty-display {
+            width: 28px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--light-text);
+        }
+
+        .remove-item-btn {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: rgba(255, 23, 68, 0.2);
+            color: var(--neon-red);
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .remove-item-btn:hover {
+            background: rgba(255, 23, 68, 0.3);
+            transform: scale(1.1);
+        }
+
+        .cart-summary {
+            background: linear-gradient(135deg, var(--dark-tertiary) 0%, var(--border-color) 100%);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .summary-row:last-child {
+            margin-bottom: 0;
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+        }
+
+        .summary-row.total {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--amber-gold);
+        }
+
+        .summary-label {
+            color: var(--muted-text);
+        }
+
+        .summary-value {
+            color: var(--light-text);
+            font-weight: 600;
+        }
+
+        .checkout-form {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .form-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--light-text);
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted-text);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            background: var(--dark-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--light-text);
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 12px rgba(255, 42, 95, 0.3);
+            background: var(--dark-tertiary);
+        }
+
+        .form-input::placeholder {
+            color: var(--muted-text);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px 20px;
+            background: linear-gradient(135deg, var(--neon-pink) 0%, var(--neon-red) 100%);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 8px 25px rgba(255, 42, 95, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* SUCCESS SCREEN */
+        .success-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--dark-secondary) 100%);
+            z-index: 70;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            overflow-y: auto;
+        }
+
+        .success-screen.active {
+            display: flex;
+        }
+
+        .success-icon {
+            font-size: 72px;
+            margin-bottom: 24px;
+            animation: bounce 1s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .success-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--light-text);
+            margin-bottom: 12px;
+        }
+
+        .success-message {
+            font-size: 14px;
+            color: var(--muted-text);
+            margin-bottom: 20px;
+            line-height: 1.6;
+            max-width: 300px;
+        }
+
+        .success-total {
+            font-size: 20px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--neon-pink) 0%, var(--amber-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 16px 0 28px 0;
+        }
+
+        .success-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 280px;
+        }
+
+        .success-action-btn {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .success-whatsapp-btn {
+            background: var(--success-green);
+            color: white;
+        }
+
+        .success-whatsapp-btn:hover {
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .success-back-btn {
+            background: var(--dark-tertiary);
+            color: var(--light-text);
+            border: 1px solid var(--border-color);
+        }
+
+        .success-back-btn:hover {
+            border-color: var(--neon-pink);
+            color: var(--neon-pink);
+        }
+
+        /* HIDDEN FORM FIELD */
+        .hidden-form {
+            display: none;
+        }
+
+        /* EMPTY STATE */
+        .empty-message {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--muted-text);
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .empty-text {
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 480px) {
+            .header-title {
+                font-size: 24px;
+            }
+
+            .product-image-container {
+                height: 120px;
+            }
+
+            .floating-actions {
+                bottom: 16px;
+                right: 16px;
+                gap: 10px;
+            }
+
+            .floating-btn {
+                width: 56px;
+                height: 56px;
+                font-size: 20px;
+            }
+
+            .cart-badge {
+                width: 26px;
+                height: 26px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-height: 600px) {
+            .cart-modal {
+                max-height: 95vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-tagline">Premium Dining Experience</div>
+            <h1 class="header-title">FRD CAFE</h1>
+            <div class="header-tagline" style="margin-top: 4px; font-size: 11px; font-weight: 500; text-transform: none; letter-spacing: 0;">Couple Cafe & Disco</div>
+            <div class="header-location">Shastripuram Gol Chakkar, Agra, UP 282007</div>
+            <div class="header-phone">📞 7300809446</div>
+        </div>
+    </header>
+
+    <!-- CATEGORY FILTERS -->
+    <section class="category-section">
+        <div class="category-filters" id="categoryFilters">
+            <button class="category-chip active" data-category="all">All Items</button>
+            <button class="category-chip" data-category="snacks">Snacks</button>
+            <button class="category-chip" data-category="beverages">Beverages</button>
+            <button class="category-chip" data-category="desserts">Desserts</button>
+        </div>
+    </section>
+
+    <!-- MAIN PRODUCTS GRID -->
+    <main class="main-container">
+        <div class="products-grid" id="productsGrid"></div>
+    </main>
+
+    <!-- FLOATING ACTION PANEL -->
+    <div class="floating-actions">
+        <button class="floating-btn cart-btn" id="cartBtn" title="View Cart">
+            🛒
+            <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
+        </button>
+        <a href="https://wa.me/917300809446?text=Hi%20FRD%20CAFE!%20I'd%20like%20to%20place%20an%20order." class="floating-btn whatsapp-btn" title="Chat on WhatsApp">
+            💬
+        </a>
+    </div>
+
+    <!-- CART MODAL OVERLAY -->
+    <div class="cart-modal-overlay" id="cartOverlay"></div>
+
+    <!-- CART MODAL/SHEET -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h2 class="cart-header-title">Your Order</h2>
+            <button class="cart-close-btn" id="cartCloseBtn">✕</button>
+        </div>
+        <div class="cart-content" id="cartContent"></div>
+    </div>
+
+    <!-- SUCCESS SCREEN -->
+    <div class="success-screen" id="successScreen">
+        <div class="success-icon">✅</div>
+        <h2 class="success-title">Order Submitted!</h2>
+        <p class="success-message">Your order request has been logged. FRD CAFE will read your transmission and connect via WhatsApp.</p>
+        <div class="success-total" id="successTotal">₹0</div>
+        <div class="success-actions">
+            <a href="#" class="success-action-btn success-whatsapp-btn" id="successWhatsAppBtn" target="_blank">
+                Send via WhatsApp
+            </a>
+            <button class="success-action-btn success-back-btn" id="successBackBtn">
+                Continue Shopping
+            </button>
+        </div>
+    </div>
+
+    <!-- HIDDEN FORMSPREE FORM -->
+    <form class="hidden-form" id="formspreeForm" action="https://formspree.io/f/mqaayykq" method="POST">
+        <input type="hidden" name="customer_name" id="hiddenName">
+        <input type="hidden" name="customer_phone" id="hiddenPhone">
+        <input type="hidden" name="delivery_address" id="hiddenAddress">
+        <input type="hidden" name="special_requests" id="hiddenRequests">
+        <input type="hidden" name="order_details" id="hiddenOrderDetails">
+        <input type="hidden" name="grand_total" id="hiddenTotal">
+    </form>
+
+    <script>
+        // SAMPLE PRODUCT DATABASE
+        const products = [
+            {
+                id: 1,
+                name: "Paneer Tikka Bites",
+                category: "snacks",
+                price: 180,
+                description: "Grilled cottage cheese cubes",
+                image: "https://images.unsplash.com/photo-1599599810694-b5ac4dd0aae5?w=400&h=300&fit=crop"
+            },
+            {
+                id: 2,
+                name: "Cheese Garlic Bread",
+                category: "snacks",
+                price: 150,
+                description: "Crispy bread with melted cheese",
+                image: "https://images.unsplash.com/photo-1541519227354-08fa5d50c44d?w=400&h=300&fit=crop"
+            },
+            {
+                id: 3,
+                name: "Iced Mocha",
+                category: "beverages",
+                price: 140,
+                description: "Coffee with chocolate blend",
+                image: "https://images.unsplash.com/photo-1517701550927-30cf4ba20d9d?w=400&h=300&fit=crop"
+            },
+            {
+                id: 4,
+                name: "Fresh Mango Smoothie",
+                category: "beverages",
+                price: 130,
+                description: "Chilled mango blended",
+                image: "https://images.unsplash.com/photo-1505252585461-04db1267ae5b?w=400&h=300&fit=crop"
+            },
+            {
+                id: 5,
+                name: "Chocolate Lava Cake",
+                category: "desserts",
+                price: 220,
+                description: "Warm molten chocolate center",
+                image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop"
+            },
+            {
+                id: 6,
+                name: "Strawberry Cheesecake",
+                category: "desserts",
+                price: 200,
+                description: "Creamy with fresh strawberries",
+                image: "https://images.unsplash.com/photo-1533134242443-742ce8b83c5e?w=400&h=300&fit=crop"
+            },
+            {
+                id: 7,
+                name: "Spring Rolls (4pcs)",
+                category: "snacks",
+                price: 160,
+                description: "Crispy vegetable rolls",
+                image: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&h=300&fit=crop"
+            },
+            {
+                id: 8,
+                name: "Thai Iced Tea",
+                category: "beverages",
+                price: 135,
+                description: "Creamy spiced tea blend",
+                image: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=400&h=300&fit=crop"
+            }
+        ];
+
+        // CART STATE MANAGEMENT
+        let cart = JSON.parse(localStorage.getItem('frdCafeCart')) || [];
+
+        // DOM ELEMENTS
+        const productsGrid = document.getElementById('productsGrid');
+        const categoryFilters = document.getElementById('categoryFilters');
+        const cartBtn = document.getElementById('cartBtn');
+        const cartBadge = document.getElementById('cartBadge');
+        const cartModal = document.getElementById('cartModal');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const cartCloseBtn = document.getElementById('cartCloseBtn');
+        const cartContent = document.getElementById('cartContent');
+        const successScreen = document.getElementById('successScreen');
+        const formspreeForm = document.getElementById('formspreeForm');
+
+        // INITIALIZE
+        function init() {
+            renderProducts('all');
+            updateCartBadge();
+            setupEventListeners();
+        }
+
+        function setupEventListeners() {
+            // Category filters
+            categoryFilters.addEventListener('click', (e) => {
+                if (e.target.classList.contains('category-chip')) {
+                    document.querySelectorAll('.category-chip').forEach(chip => chip.classList.remove('active'));
+                    e.target.classList.add('active');
+                    const category = e.target.dataset.category;
+                    renderProducts(category);
+                }
+            });
+
+            // Cart button
+            cartBtn.addEventListener('click', openCart);
+            cartCloseBtn.addEventListener('click', closeCart);
+            cartOverlay.addEventListener('click', closeCart);
+
+            // Success screen buttons
+            document.getElementById('successBackBtn').addEventListener('click', () => {
+                successScreen.classList.remove('active');
+                cartModal.classList.remove('active');
+                cartOverlay.classList.remove('active');
+            });
+        }
+
+        function renderProducts(category) {
+            const filtered = category === 'all' ? products : products.filter(p => p.category === category);
+            
+            if (filtered.length === 0) {
+                productsGrid.innerHTML = '<div class="empty-message"><div class="empty-icon">🍽️</div><div class="empty-text">No items in this category</div></div>';
+                return;
+            }
+
+            productsGrid.innerHTML = filtered.map(product => `
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="${product.image}" alt="${product.name}" class="product-image" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-footer">
+                            <span class="product-price">₹${product.price}</span>
+                            <button class="add-to-cart-btn" onclick="addToCart(${product.id})">Add</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            saveCart();
+            updateCartBadge();
+            updateCartDisplay();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+            updateCartBadge();
+            updateCartDisplay();
+        }
+
+        function updateQuantity(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    saveCart();
+                    updateCartDisplay();
+                }
+            }
+        }
+
+        function saveCart() {
+            localStorage.setItem('frdCafeCart', JSON.stringify(cart));
+        }
+
+        function updateCartBadge() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            if (totalItems > 0) {
+                cartBadge.textContent = totalItems;
+                cartBadge.style.display = 'flex';
+            } else {
+                cartBadge.style.display = 'none';
+            }
+        }
+
+        function openCart() {
+            cartModal.classList.add('active');
+            cartOverlay.classList.add('active');
+            updateCartDisplay();
+        }
+
+        function closeCart() {
+            cartModal.classList.remove('active');
+            cartOverlay.classList.remove('active');
+        }
+
+        function updateCartDisplay() {
+            if (cart.length === 0) {
+                cartContent.innerHTML = `
+                    <div class="cart-empty-state">
+                        <div class="cart-empty-icon">🛒</div>
+                        <div class="cart-empty-text">Your cart is empty. Browse our menu!</div>
+                    </div>
+                `;
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tax = Math.round(subtotal * 0.05);
+            const total = subtotal + tax;
+
+            let html = `
+                <div class="cart-items">
+                    ${cart.map(item => `
+                        <div class="cart-item">
+                            <div class="cart-item-details">
+                                <div class="cart-item-title">${item.name}</div>
+                                <div class="cart-item-price">₹${item.price} × ${item.quantity}</div>
+                            </div>
+                            <div class="cart-item-controls">
+                                <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">−</button>
+                                <div class="qty-display">${item.quantity}</div>
+                                <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            </div>
+                            <button class="remove-item-btn" onclick="removeFromCart(${item.id})">🗑️</button>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span class="summary-label">Subtotal</span>
+                        <span class="summary-value">₹${subtotal.toLocaleString('en-IN')}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Tax (5%)</span>
+                        <span class="summary-value">₹${tax.toLocaleString('en-IN')}</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span class="summary-label">Total</span>
+                        <span class="summary-value">₹${total.toLocaleString('en-IN')}</span>
+                    </div>
+                </div>
+
+                <div class="checkout-form">
+                    <h3 class="form-title">Order Details</h3>
+                    <form id="checkoutForm">
+                        <div class="form-group">
+                            <label class="form-label">Your Name *</label>
+                            <input type="text" class="form-input" name="name" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="tel" class="form-input" name="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Table No. / Delivery Address *</label>
+                            <input type="text" class="form-input" name="address" placeholder="e.g., Table 5 or your address" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Special Requests (Optional)</label>
+                            <input type="text" class="form-input" name="requests" placeholder="e.g., Extra spicy, no onions">
+                        </div>
+                        <button type="submit" class="submit-btn">Place Order - ₹${total.toLocaleString('en-IN')}</button>
+                    </form>
+                </div>
+            `;
+
+            cartContent.innerHTML = html;
+
+            // Attach form submission handler
+            document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                submitOrder(e.target, subtotal, tax, total);
+            });
+        }
+
+        function submitOrder(form, subtotal, tax, total) {
+            const name = form.name.value.trim();
+            const phone = form.phone.value.trim();
+            const address = form.address.value.trim();
+            const requests = form.requests.value.trim();
+
+            if (!name || !phone || !address) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Build detailed order string
+            const orderDetails = cart.map(item => 
+                `${item.name} x${item.quantity} = ₹${item.price * item.quantity}`
+            ).join('\n');
+
+            const fullOrderText = `
+=== FRD CAFE ORDER ===
+Customer: ${name}
+Phone: ${phone}
+Delivery To: ${address}
+
+ORDER ITEMS:
+${orderDetails}
+
+Subtotal: ₹${subtotal}
+Tax (5%): ₹${tax}
+GRAND TOTAL: ₹${total}
+
+Special Requests: ${requests || 'None'}
+            `.trim();
+
+            // Populate hidden form
+            document.getElementById('hiddenName').value = name;
+            document.getElementById('hiddenPhone').value = phone;
+            document.getElementById('hiddenAddress').value = address;
+            document.getElementById('hiddenRequests').value = requests;
+            document.getElementById('hiddenOrderDetails').value = fullOrderText;
+            document.getElementById('hiddenTotal').value = `₹${total}`;
+
+            // Submit to Formspree
+            formspreeForm.submit();
+
+            // Show success screen
+            setTimeout(() => {
+                showSuccessScreen(name, phone, total);
+            }, 500);
+        }
+
+        function showSuccessScreen(name, phone, total) {
+            cartModal.classList.remove('active');
+            cartOverlay.classList.remove('active');
+            successScreen.classList.add('active');
+
+            document.getElementById('successTotal').textContent = `Total: ₹${total.toLocaleString('en-IN')}`;
+
+            const whatsappMessage = encodeURIComponent(`Hi FRD CAFE! I'm ${name} (${phone}). I've placed an order totaling ₹${total}. Please confirm.`);
+            document.getElementById('successWhatsAppBtn').href = `https://wa.me/917300809446?text=${whatsappMessage}`;
+
+            // Clear cart
+            cart = [];
+            saveCart();
+            updateCartBadge();
+        }
+
+        // Initialize app on load
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
